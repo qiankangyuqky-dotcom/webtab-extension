@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="newtab.css" />
 </head>
 <body>
+  <!-- Weather -->
+  <div class="weather weather--loading" id="weather" aria-label="当前城市天气">
+    <div class="weather-icon" aria-hidden="true">⛅</div>
+    <div class="weather-info">
+      <div class="weather-meta">
+        <span class="weather-desc">天气加载中…</span>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <!-- Clock -->
     <div class="clock" id="clock"></div>
@@ -27,6 +37,7 @@
     <div class="quick-links" id="quick-links"></div>
   </div>
 
+  <script src="weather.js"></script>
   <script src="newtab.js"></script>
 </body>
 </html>
