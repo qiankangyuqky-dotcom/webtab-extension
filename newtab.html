@@ -7,8 +7,16 @@
   <link rel="stylesheet" href="newtab.css" />
 </head>
 <body>
-  <!-- Weather -->
-  <div class="weather weather--loading" id="weather" aria-label="当前城市天气">
+  <!-- Animated aurora backdrop -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-blob--1"></span>
+    <span class="aurora-blob aurora-blob--2"></span>
+    <span class="aurora-blob aurora-blob--3"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Weather (top-left) -->
+  <div class="card weather weather--loading" id="weather" aria-label="当前城市天气">
     <div class="weather-icon" aria-hidden="true">⛅</div>
     <div class="weather-info">
       <div class="weather-meta">
@@ -17,27 +25,70 @@
     </div>
   </div>
 
-  <div class="container">
-    <!-- Clock -->
-    <div class="clock" id="clock"></div>
-    <div class="date" id="date"></div>
+  <!-- Focus timer (top-right) -->
+  <div class="card focus" id="focus" aria-label="专注计时器">
+    <div class="focus-ring" id="focus-ring" aria-hidden="true">
+      <span class="focus-time" id="focus-time">25:00</span>
+    </div>
+    <div class="focus-controls">
+      <span class="focus-label" id="focus-label">专注</span>
+      <div class="focus-btns">
+        <button class="focus-btn" id="focus-toggle" type="button">开始</button>
+        <button class="focus-btn focus-btn--ghost" id="focus-reset" type="button">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Greeting + Clock -->
+    <p class="greeting" id="greeting"></p>
+    <h1 class="clock" id="clock">
+      <span id="clock-time">00:00</span><span class="clock-seconds" id="clock-seconds">00</span>
+    </h1>
+    <p class="date" id="date"></p>
+
+    <!-- Daily quote -->
+    <blockquote class="hitokoto" id="hitokoto" aria-label="每日一言">
+      <span class="hitokoto-text" id="hitokoto-text">　</span>
+      <cite class="hitokoto-from" id="hitokoto-from"></cite>
+    </blockquote>
 
     <!-- Search -->
-    <div class="search-wrapper">
+    <form class="search" id="search-form" role="search">
+      <button class="search-engine" id="search-engine" type="button" aria-label="切换搜索引擎">
+        <span id="search-engine-icon">G</span>
+      </button>
       <input
         type="text"
         id="search-input"
         class="search-input"
-        placeholder="Search Google or type a URL"
+        placeholder="搜索，或输入网址"
         autocomplete="off"
+        aria-label="搜索输入框"
       />
-    </div>
+      <kbd class="search-hint">↵</kbd>
+    </form>
 
     <!-- Quick Links -->
-    <div class="quick-links" id="quick-links"></div>
-  </div>
+    <nav class="quick-links" id="quick-links" aria-label="常用网站"></nav>
+
+    <!-- Notes -->
+    <section class="card notes" aria-label="便签">
+      <header class="notes-head">
+        <span class="notes-title">📝 便签</span>
+        <span class="notes-status" id="notes-status">已保存</span>
+      </header>
+      <textarea
+        class="notes-area"
+        id="notes-area"
+        placeholder="记点什么…内容会自动保存在本地"
+        aria-label="便签内容"
+      ></textarea>
+    </section>
+  </main>
 
   <script src="weather.js"></script>
   <script src="newtab.js"></script>
+  <script src="widgets.js"></script>
 </body>
 </html>

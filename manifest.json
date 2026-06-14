@@ -2,9 +2,13 @@
   "manifest_version": 3,
   "name": "WebTab - Custom New Tab",
   "version": "1.0.0",
-  "description": "A beautiful custom new tab page with quick links, clock, and search.",
+  "description": "A beautiful custom new tab page with weather, clock, search, quick links, a focus timer, daily quotes, and notes.",
   "permissions": ["storage", "topSites"],
-  "host_permissions": ["https://ipapi.co/*", "https://api.open-meteo.com/*"],
+  "host_permissions": [
+    "https://ipapi.co/*",
+    "https://api.open-meteo.com/*",
+    "https://v1.hitokoto.cn/*"
+  ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
