@@ -114,10 +114,10 @@ function renderError(container) {
   container.classList.remove('weather--loading');
   container.classList.add('weather--error');
   container.innerHTML = `
-    <div class="weather-icon" aria-hidden="true">🌐</div>
+    <div class="weather-icon" aria-hidden="true">🙀</div>
     <div class="weather-info">
       <div class="weather-meta">
-        <span class="weather-desc">天气加载失败</span>
+        <span class="weather-desc">天气走丢了</span>
       </div>
     </div>
   `;

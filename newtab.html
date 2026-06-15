@@ -3,39 +3,120 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>New Tab</title>
+  <title>新标签页</title>
   <link rel="stylesheet" href="newtab.css" />
 </head>
 <body>
+  <!-- Drifting paw prints live here (populated by JS) -->
+  <div class="paw-field" id="paw-field" aria-hidden="true"></div>
+
   <!-- Weather -->
-  <div class="weather weather--loading" id="weather" aria-label="当前城市天气">
-    <div class="weather-icon" aria-hidden="true">⛅</div>
+  <aside class="weather weather--loading" id="weather" aria-label="当前城市天气">
+    <div class="weather-icon" aria-hidden="true">🐾</div>
     <div class="weather-info">
       <div class="weather-meta">
-        <span class="weather-desc">天气加载中…</span>
+        <span class="weather-desc">天气打盹中…</span>
       </div>
     </div>
-  </div>
+  </aside>
 
-  <div class="container">
+  <main class="container">
+    <!-- Cat mascot -->
+    <div class="cat-stage" id="cat-stage" title="喵～">
+      <svg class="cat" viewBox="0 0 220 200" role="img" aria-label="一只橘猫">
+        <!-- Tail (sways) -->
+        <g class="cat-tail">
+          <path
+            d="M178 150 C 214 146 216 100 196 86 C 188 80 178 86 182 98 C 188 116 184 132 168 138 Z"
+            fill="#E89A57" />
+          <path
+            d="M196 86 C 200 92 200 100 197 106"
+            stroke="#C9762F" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5" />
+        </g>
+
+        <!-- Body -->
+        <path class="cat-body"
+          d="M62 196 C 50 150 56 118 110 118 C 164 118 170 150 158 196 Z"
+          fill="#F0A862" />
+        <!-- Belly -->
+        <path d="M110 134 C 134 134 142 162 138 192 L 82 192 C 78 162 86 134 110 134 Z"
+          fill="#FCE4C4" />
+        <!-- Body stripes -->
+        <g class="cat-stripes" opacity="0.55">
+          <path d="M70 150 C 78 152 84 152 90 150" stroke="#D27E33" stroke-width="5" stroke-linecap="round" fill="none" />
+          <path d="M150 150 C 142 152 136 152 130 150" stroke="#D27E33" stroke-width="5" stroke-linecap="round" fill="none" />
+          <path d="M68 170 C 76 172 82 172 88 170" stroke="#D27E33" stroke-width="5" stroke-linecap="round" fill="none" />
+          <path d="M152 170 C 144 172 138 172 132 170" stroke="#D27E33" stroke-width="5" stroke-linecap="round" fill="none" />
+        </g>
+
+        <!-- Head group (gentle breathing) -->
+        <g class="cat-head">
+          <!-- Ears -->
+          <g class="cat-ear cat-ear--left">
+            <path d="M62 78 L 50 36 L 92 64 Z" fill="#F0A862" />
+            <path d="M66 72 L 60 50 L 82 64 Z" fill="#F3A6A0" />
+          </g>
+          <g class="cat-ear cat-ear--right">
+            <path d="M158 78 L 170 36 L 128 64 Z" fill="#F0A862" />
+            <path d="M154 72 L 160 50 L 138 64 Z" fill="#F3A6A0" />
+          </g>
+
+          <!-- Face -->
+          <ellipse cx="110" cy="96" rx="56" ry="50" fill="#F0A862" />
+          <!-- Forehead stripes -->
+          <g opacity="0.5">
+            <path d="M110 50 L 110 66" stroke="#D27E33" stroke-width="5" stroke-linecap="round" />
+            <path d="M96 52 L 100 68" stroke="#D27E33" stroke-width="5" stroke-linecap="round" />
+            <path d="M124 52 L 120 68" stroke="#D27E33" stroke-width="5" stroke-linecap="round" />
+          </g>
+          <!-- Cheeks -->
+          <circle cx="80" cy="108" r="11" fill="#F3A6A0" opacity="0.55" />
+          <circle cx="140" cy="108" r="11" fill="#F3A6A0" opacity="0.55" />
+
+          <!-- Eyes (blink) -->
+          <g class="cat-eyes">
+            <ellipse class="cat-eye" cx="88" cy="94" rx="9" ry="12" fill="#3D2A1C" />
+            <ellipse class="cat-eye" cx="132" cy="94" rx="9" ry="12" fill="#3D2A1C" />
+            <circle cx="91" cy="89" r="3" fill="#FFFFFF" />
+            <circle cx="135" cy="89" r="3" fill="#FFFFFF" />
+          </g>
+
+          <!-- Nose + mouth -->
+          <path d="M104 108 L 116 108 L 110 114 Z" fill="#D96F5E" />
+          <path class="cat-mouth" d="M110 114 C 110 120 104 122 100 119 M110 114 C 110 120 116 122 120 119"
+            stroke="#3D2A1C" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+          <!-- Whiskers -->
+          <g class="cat-whiskers" stroke="#E8C9A6" stroke-width="2" stroke-linecap="round">
+            <line x1="74" y1="106" x2="40" y2="100" />
+            <line x1="74" y1="112" x2="42" y2="114" />
+            <line x1="146" y1="106" x2="180" y2="100" />
+            <line x1="146" y1="112" x2="178" y2="114" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
     <!-- Clock -->
-    <div class="clock" id="clock"></div>
-    <div class="date" id="date"></div>
+    <h1 class="clock" id="clock"></h1>
+    <p class="date" id="date"></p>
 
     <!-- Search -->
     <div class="search-wrapper">
+      <span class="search-paw" aria-hidden="true">🐾</span>
       <input
         type="text"
         id="search-input"
         class="search-input"
-        placeholder="Search Google or type a URL"
+        placeholder="搜点什么，或输入网址…"
+        aria-label="搜索 Google 或输入网址"
         autocomplete="off"
       />
     </div>
 
     <!-- Quick Links -->
-    <div class="quick-links" id="quick-links"></div>
-  </div>
+    <nav class="quick-links" id="quick-links" aria-label="常用网站"></nav>
+  </main>
 
   <script src="weather.js"></script>
   <script src="newtab.js"></script>
