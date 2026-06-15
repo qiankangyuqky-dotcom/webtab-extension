@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "WebTab - Custom New Tab",
-  "version": "1.0.0",
-  "description": "A beautiful custom new tab page with quick links, clock, and search.",
+  "name": "WebTab - Cozy Cat New Tab",
+  "version": "1.1.0",
+  "description": "A cozy cat-themed new tab page — a napping ginger cat, gentle animations, clock, search, and quick links.",
   "permissions": ["storage", "topSites"],
   "host_permissions": ["https://ipapi.co/*", "https://api.open-meteo.com/*"],
   "chrome_url_overrides": {
