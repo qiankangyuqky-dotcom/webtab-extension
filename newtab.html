@@ -7,9 +7,16 @@
   <link rel="stylesheet" href="newtab.css" />
 </head>
 <body>
+  <!-- Cozy night-window backdrop -->
+  <div class="scene" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+    <div class="dust" id="dust"></div>
+  </div>
+
   <!-- Weather -->
   <div class="weather weather--loading" id="weather" aria-label="当前城市天气">
-    <div class="weather-icon" aria-hidden="true">⛅</div>
+    <div class="weather-icon" aria-hidden="true">🐾</div>
     <div class="weather-info">
       <div class="weather-meta">
         <span class="weather-desc">天气加载中…</span>
@@ -17,24 +24,91 @@
     </div>
   </div>
 
-  <div class="container">
+  <main class="container">
+    <!-- Hero cat -->
+    <div class="cat" aria-hidden="true">
+      <svg class="cat-svg" viewBox="0 0 220 210" role="img">
+        <!-- swishing tail -->
+        <g class="cat-tail">
+          <path d="M170 168 q44 -8 34 -60 q-7 -32 -32 -24 q17 7 14 34 q-3 38 -38 42 z" fill="#d9824a"/>
+        </g>
+        <!-- body -->
+        <path class="cat-body" d="M58 206 q-20 -74 14 -110 q40 -44 100 14 q26 38 14 96 z" fill="#ec975a"/>
+        <ellipse cx="112" cy="176" rx="36" ry="32" fill="#fbe9d2"/>
+        <!-- paws -->
+        <ellipse cx="82" cy="200" rx="16" ry="11" fill="#fbe9d2"/>
+        <ellipse cx="142" cy="200" rx="16" ry="11" fill="#fbe9d2"/>
+        <!-- head -->
+        <g class="cat-head">
+          <path d="M66 70 L60 24 L102 52 Z" fill="#ec975a"/>
+          <path d="M158 70 L164 24 L122 52 Z" fill="#ec975a"/>
+          <path d="M73 62 L70 36 L92 53 Z" fill="#f4a8b6"/>
+          <path d="M151 62 L154 36 L132 53 Z" fill="#f4a8b6"/>
+          <ellipse cx="112" cy="88" rx="58" ry="52" fill="#ec975a"/>
+          <ellipse cx="112" cy="104" rx="42" ry="32" fill="#fbe9d2"/>
+          <!-- blush -->
+          <ellipse cx="76" cy="106" rx="9" ry="5" fill="#f4a8b6" opacity="0.55"/>
+          <ellipse cx="148" cy="106" rx="9" ry="5" fill="#f4a8b6" opacity="0.55"/>
+          <!-- eyes -->
+          <g class="cat-eyes">
+            <ellipse class="cat-eye" cx="89" cy="86" rx="9" ry="12" fill="#3a2b35"/>
+            <ellipse class="cat-eye" cx="135" cy="86" rx="9" ry="12" fill="#3a2b35"/>
+            <circle cx="92" cy="81" r="3" fill="#fff"/>
+            <circle cx="138" cy="81" r="3" fill="#fff"/>
+          </g>
+          <!-- nose + mouth -->
+          <path d="M105 103 L119 103 L112 111 Z" fill="#e07a92"/>
+          <path class="cat-mouth" d="M112 111 q-9 9 -19 3 M112 111 q9 9 19 3" fill="none" stroke="#3a2b35" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- whiskers -->
+          <g stroke="#fbe9d2" stroke-width="2" stroke-linecap="round" opacity="0.85">
+            <line x1="56" y1="98" x2="20" y2="92"/>
+            <line x1="56" y1="106" x2="20" y2="108"/>
+            <line x1="168" y1="98" x2="204" y2="92"/>
+            <line x1="168" y1="106" x2="204" y2="108"/>
+          </g>
+        </g>
+      </svg>
+      <div class="cat-shadow"></div>
+    </div>
+
     <!-- Clock -->
     <div class="clock" id="clock"></div>
     <div class="date" id="date"></div>
 
     <!-- Search -->
     <div class="search-wrapper">
+      <span class="search-paw" aria-hidden="true">🐾</span>
       <input
         type="text"
         id="search-input"
         class="search-input"
-        placeholder="Search Google or type a URL"
+        placeholder="找点什么呢，喵～"
         autocomplete="off"
+        aria-label="搜索"
       />
     </div>
 
     <!-- Quick Links -->
-    <div class="quick-links" id="quick-links"></div>
+    <nav class="quick-links" id="quick-links" aria-label="常用网站"></nav>
+  </main>
+
+  <!-- Strolling cat -->
+  <div class="walker" aria-hidden="true">
+    <svg class="walker-svg" viewBox="0 0 120 80">
+      <g class="walker-tail">
+        <path d="M14 56 q-16 -2 -12 -26 q3 -14 14 -8 q-8 4 -6 16 q2 14 6 14z" fill="#caa9e6"/>
+      </g>
+      <path d="M18 62 q-6 -34 18 -38 q10 -2 14 6 l30 0 q22 0 22 22 q0 12 -6 18 z" fill="#b98fe0"/>
+      <path d="M40 24 L34 6 L52 18 Z" fill="#b98fe0"/>
+      <path d="M62 22 L72 5 L74 24 Z" fill="#b98fe0"/>
+      <circle cx="92" cy="40" r="3" fill="#3a2b35"/>
+      <g class="walker-legs" stroke="#9a6fc8" stroke-width="6" stroke-linecap="round">
+        <line class="leg leg-a" x1="34" y1="60" x2="34" y2="74"/>
+        <line class="leg leg-b" x1="56" y1="60" x2="56" y2="74"/>
+        <line class="leg leg-a" x1="74" y1="60" x2="74" y2="74"/>
+        <line class="leg leg-b" x1="92" y1="60" x2="92" y2="74"/>
+      </g>
+    </svg>
   </div>
 
   <script src="weather.js"></script>

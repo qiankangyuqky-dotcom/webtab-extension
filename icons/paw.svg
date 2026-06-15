@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3b169"/>
+      <stop offset="1" stop-color="#e08a4a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#bg)"/>
+  <g fill="#fff4e2">
+    <!-- main pad -->
+    <path d="M64 112c-17 0-30-10-30-25 0-13 13-22 30-22s30 9 30 22c0 15-13 25-30 25z"/>
+    <!-- toe beans -->
+    <ellipse cx="36" cy="58" rx="11" ry="14"/>
+    <ellipse cx="56" cy="42" rx="11" ry="15"/>
+    <ellipse cx="78" cy="42" rx="11" ry="15"/>
+    <ellipse cx="98" cy="58" rx="11" ry="14"/>
+  </g>
+</svg>
